@@ -6,6 +6,7 @@ from utils.dns_lookup import get_dns_records
 from utils.whois_lookup import get_whois_data
 from utils.ssl_checker import get_ssl_info
 import requests
+import os
 
 app = Flask(__name__)
 
@@ -43,5 +44,6 @@ def analyze():
     
     return jsonify(results)
 
-if __name__ == '__main__':
-    app.run(debug=True)
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
