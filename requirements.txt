@@ -1,0 +1,6 @@
+flask
+flask-limiter
+python-whois
+dnspython
+requests
+pyOpenSSL
